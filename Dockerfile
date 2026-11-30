@@ -10,5 +10,6 @@ RUN --mount=type=secret,id=GH_TOKEN \
 FROM scratch
 LABEL org.opencontainers.image.authors="https://github.com/ug1ybob"
 COPY --link --from=builder --chmod=755 /build/bin /bin
+COPY AGENTS.md /bin/
+COPY TOOLS.md /bin/
 ENTRYPOINT ["/bin/bash"]
-
